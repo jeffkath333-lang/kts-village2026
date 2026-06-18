@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety Survey Report — KTS Village, Jalan Permata Kuching</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --ink:       #1a1a2e;
+    --ink-mid:   #3d3d5c;
+    --ink-light: #7a7a9a;
+    --paper:     #f8f7f4;
+    --paper-2:   #eeecе7;
+    --accent:    #2f4b8c;
+    --accent-2:  #5c7fc2;
+    --good:      #1e6f3e;
+    --good-bg:   #e6f4ec;
+    --fair:      #a05c00;
+    --fair-bg:   #fff3e0;
+    --poor:      #c0392b;
+    --poor-bg:   #fdecea;
+    --rule:      #d0cec8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .hero {
+    background: var(--accent);
+    color: #fff;
+    padding: 64px 40px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,.03) 40px,
+      rgba(255,255,255,.03) 80px
+    );
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .hero-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.6);
+    border: 1px solid rgba(255,255,255,.25);
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1.08;
+    margin-bottom: 16px;
+    letter-spacing: -.02em;
+  }
+  .hero h1 em { font-style: normal; color: #a8c4f5; }
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,.75);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,.18);
+  }
+  .hero-meta-item label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+    margin-bottom: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .hero-meta-item span {
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  /* ── NAV ──────────────────────────────────────────── */
+  .sticky-nav {
+    background: var(--ink);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 40px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .sticky-nav ul { display: flex; list-style: none; gap: 0; }
+  .sticky-nav ul li a {
+    display: inline-block;
+    padding: 14px 18px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.55);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  .sticky-nav ul li a:hover {
+    color: #fff;
+    border-bottom-color: var(--accent-2);
+  }
+
+  /* ── LAYOUT ───────────────────────────────────────── */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+  p { margin-bottom: 14px; color: var(--ink-mid); }
+
+  /* ── INFO GRID ────────────────────────────────────── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 24px;
+  }
+  .info-cell {
+    background: #fff;
+    padding: 20px 24px;
+  }
+  .info-cell label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 6px;
+  }
+  .info-cell span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ── RISK CARDS ───────────────────────────────────── */
+  .risk-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .risk-card {
+    background: #fff;
+    border-left: 4px solid var(--rule);
+    border-radius: 0 4px 4px 0;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .risk-card.good  { border-left-color: var(--good); }
+  .risk-card.fair  { border-left-color: var(--fair); }
+  .risk-card.poor  { border-left-color: var(--poor); }
+  .risk-card.fair-poor { border-left-color: #d97706; }
+
+  .risk-badge {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .risk-card.good  .risk-badge { background: var(--good-bg);  color: var(--good); }
+  .risk-card.fair  .risk-badge { background: var(--fair-bg);  color: var(--fair); }
+  .risk-card.poor  .risk-badge { background: var(--poor-bg);  color: var(--poor); }
+  .risk-card.fair-poor .risk-badge { background: #fff8e1; color: #b45309; }
+
+  .risk-card-body h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .risk-card-body p  { font-size: 14px; margin-bottom: 0; color: var(--ink-mid); }
+
+  /* ── FIRE SYSTEMS ─────────────────────────────────── */
+  .fire-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .fire-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px;
+  }
+  .fire-icon { font-size: 28px; margin-bottom: 12px; }
+  .fire-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--ink); }
+  .fire-card p  { font-size: 13px; color: var(--ink-mid); margin: 0; }
+  .fire-status {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+  .status-ok   { background: var(--good-bg); color: var(--good); }
+  .status-warn { background: var(--fair-bg); color: var(--fair); }
+
+  /* ── RECOMMENDATIONS TABLE ────────────────────────── */
+  .rec-section { background: #fff; }
+  .rec-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 13.5px; }
+  .rec-table th {
+    background: var(--ink);
+    color: #fff;
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+  }
+  .rec-table td { padding: 14px 16px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .rec-table tr:last-child td { border-bottom: none; }
+  .rec-table tr:nth-child(even) td { background: var(--paper); }
+  .rec-ref {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .prev-rec { opacity: .7; }
+  .rec-status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .badge-new  { background: #dbeafe; color: #1e40af; }
+  .badge-kiv  { background: var(--fair-bg); color: var(--fair); }
+  .badge-closed { background: var(--good-bg); color: var(--good); }
+
+  /* ── REPLY FORM ───────────────────────────────────── */
+  .reply-section {
+    background: var(--ink);
+    color: #fff;
+    padding: 64px 0;
+  }
+  .reply-section .section-eyebrow { color: var(--accent-2); }
+  .reply-section .section-title   { color: #fff; }
+  .reply-section p { color: rgba(255,255,255,.65); }
+
+  .reply-intro {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin-bottom: 32px;
+    font-size: 14px;
+    color: rgba(255,255,255,.75);
+    line-height: 1.65;
+  }
+
+  .reply-table-wrap { overflow-x: auto; margin-bottom: 40px; }
+  .reply-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 700px;
+  }
+  .reply-table th {
+    background: rgba(255,255,255,.1);
+    color: rgba(255,255,255,.8);
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+  }
+  .reply-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    vertical-align: top;
+    color: rgba(255,255,255,.85);
+  }
+  .reply-table tr:last-child td { border-bottom: none; }
+  .reply-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-2);
+    white-space: nowrap;
+  }
+
+  .reply-input {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 3px;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 8px 10px;
+    width: 100%;
+    min-height: 70px;
+    resize: vertical;
+    transition: border-color .2s;
+  }
+  .reply-input:focus {
+    outline: none;
+    border-color: var(--accent-2);
+    background: rgba(255,255,255,.12);
+  }
+  .reply-input::placeholder { color: rgba(255,255,255,.3); }
+
+  select.reply-input {
+    min-height: unset;
+    height: 36px;
+    cursor: pointer;
+  }
+
+  /* Sign & Date grid */
+  .sign-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin: 40px 0 32px;
+  }
+  .sign-field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 8px;
+  }
+  .sign-field input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,.3);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    padding: 6px 0;
+    transition: border-color .2s;
+  }
+  .sign-field input:focus { outline: none; border-bottom-color: var(--accent-2); }
+  .sign-field input::placeholder { color: rgba(255,255,255,.2); }
+
+  .sign-box {
+    border: 1px dashed rgba(255,255,255,.2);
+    border-radius: 4px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    color: rgba(255,255,255,.2);
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── BUTTONS ──────────────────────────────────────── */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity .2s, transform .1s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn:hover  { opacity: .88; }
+  .btn-wa {
+    background: #25D366;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-print {
+    background: rgba(255,255,255,.12);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.2);
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ── FOOTER ───────────────────────────────────────── */
+  .footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 28px 40px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,.35);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── PRINT ────────────────────────────────────────── */
+  @media print {
+    .sticky-nav, .btn-row { display: none; }
+    body { font-size: 12px; }
+    .hero { background: var(--ink) !important; print-color-adjust: exact; }
+    .reply-section { background: #f0f0f0 !important; color: #000 !important; print-color-adjust: exact; }
+    .reply-section .section-title { color: #000 !important; }
+    .reply-input { background: #fff !important; color: #000 !important; border: 1px solid #aaa !important; }
+    .sign-field input { color: #000 !important; border-bottom-color: #333 !important; }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 0 20px; }
+    .hero { padding: 40px 20px; }
+    .sticky-nav { padding: 0 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">KRM / SR / 2605-044</div>
+    <h1>Safety Survey Report<br><em>KTS Village</em></h1>
+    <p class="hero-sub">A comprehensive risk evaluation of the KTS Village residential complex, Jalan Permata, Kuching — prepared by KTS Risk Management Sdn Bhd.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><label>Survey Date</label><span>14 May 2026</span></div>
+      <div class="hero-meta-item"><label>Surveyed By</label><span>Jeffry Anthony &amp; Isaac Arthur Moses</span></div>
+      <div class="hero-meta-item"><label>Contact Person</label><span>Mr. Yap Min Su / En Zukipli Yakub</span></div>
+      <div class="hero-meta-item"><label>Land Area</label><span>16,160.79 m² (173,953.28 ft²)</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav class="sticky-nav">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#exposures">Exposures</a></li>
+    <li><a href="#fire">Fire Systems</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#recommendations">Recommendations</a></li>
+    <li><a href="#reply">Stakeholder Reply</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════ OVERVIEW ══════════════════ -->
+<section id="overview">
+  <div class="container">
+    <div class="section-eyebrow">01 — Overview</div>
+    <h2 class="section-title">Property & Purpose</h2>
+    <p>The survey was carried out on 14 May 2026 at KTS Village, a residential apartment complex located along Jalan Permata in the heart of Kuching city. The inspection was conducted by Mr. Jeffry Anthony and Mr. Isaac Arthur Moses of KTS Risk Management Sdn Bhd, with Mr. Yap Min Su representing Crown Towers and Mr. Zulkipli Yakub serving as on-site guide.</p>
+    <p>This report identifies risks and potential exposures to property and business operations arising from fire and other insured perils. Recommendations are provided where improvements are required to meet local authority regulations, legal requirements, and company standards.</p>
+
+    <div class="info-grid">
+      <div class="info-cell"><label>Report Reference</label><span>KRM/SR/2605-044</span></div>
+      <div class="info-cell"><label>Property Age</label><span>Over 20 years</span></div>
+      <div class="info-cell"><label>Structure</label><span>Reinforced concrete &amp; brick infill</span></div>
+      <div class="info-cell"><label>Flood History</label><span>None recorded</span></div>
+      <div class="info-cell"><label>External Exposure</label><span>Low (opp. Aeon Mall, ~30 m)</span></div>
+      <div class="info-cell"><label>Phases</label><span>Phase 1 &amp; Phase 2</span></div>
+    </div>
+
+    <p style="margin-top:24px;">Distributed to: <strong>Dato (Dr.) Henry Lau</strong>, <strong>Mdm Amelia Lau</strong>, <strong>Mr. Yap Min Su</strong>, <strong>Mr. Wong Kee Choon</strong>.</p>
+  </div>
+</section>
+
+<!-- ══════════════════ INTERNAL EXPOSURES ══════════════════ -->
+<section id="exposures">
+  <div class="container">
+    <div class="section-eyebrow">02 — Internal Exposures</div>
+    <h2 class="section-title">Area-by-Area Risk Assessment</h2>
+    <p>Each zone within the complex was inspected and assigned a risk rating based on observed conditions at the time of the survey.</p>
+
+    <div class="risk-grid">
+      <div class="risk-card good">
+        <div class="risk-badge">Good</div>
+        <div class="risk-card-body">
+          <h3>6.1 — Front Section of the Property</h3>
+          <p>Perimeter fencing intact and serviceable. Access road clear. Landscaping tidy, signage in good order. No immediate risk concerns from a housekeeping standpoint.</p>
+        </div>
+      </div>
+
+      <div class="risk-card fair">
+        <div class="risk-badge">Fair</div>
+        <div class="risk-card-body">
+          <h3>6.2 — Phase 1 General Compound</h3>
+          <p>Internal access road in reasonable condition, blocks structurally sound. Some areas show neglect — overgrown patches and general untidiness at ground level.</p>
+        </div>
+      </div>
+
+      <div class="risk-card fair-poor">
+        <div class="risk-badge">Fair–Poor</div>
+        <div class="risk-card-body">
+          <h3>6.3 — Phase 1 Blocks A &amp; B (Active Renovation)</h3>
+          <p>Active renovation works in progress. Construction materials and equipment on site. Mid-renovation units show exposed structural openings. Temporarily elevated fire risk from combustible materials and heat-generating tools.</p>
+        </div>
+      </div>
+
+      <div class="risk-card fair">
+        <div class="risk-badge">Fair</div>
+        <div class="risk-card-body">
+          <h3>6.4 — Phase 1 Backyard</h3>
+          <p>Sizeable open green space, largely grassed with mature trees. Patches of exposed soil and some debris. Mature trees, if not regularly trimmed, pose a windstorm / falling branch hazard. A more structured maintenance regime is needed.</p>
+        </div>
+      </div>
+
+      <div class="risk-card fair">
+        <div class="risk-badge">Good–Fair</div>
+        <div class="risk-card-body">
+          <h3>6.5 — Phase 2 Front Section &amp; General Compound</h3>
+          <p>Generally in better shape than Phase 1. Access road clear, blocks well-maintained. Overgrown palm trees noted — management has confirmed trimming is scheduled before year-end.</p>
+        </div>
+      </div>
+
+      <div class="risk-card fair">
+        <div class="risk-badge">Fair</div>
+        <div class="risk-card-body">
+          <h3>6.6 — Phase 2 Backyard</h3>
+          <p>Large, open landscaped area, noticeably better than Phase 1. Mature tree branches must be regularly trimmed; overhanging or weakened branches pose falling risk during strong winds.</p>
+        </div>
+      </div>
+
+      <div class="risk-card poor">
+        <div class="risk-badge">Poor</div>
+        <div class="risk-card-body">
+          <h3>6.7 — Domestic Water Pump Room</h3>
+          <p>Currently used as a holding area for a large number of expired fire extinguishers awaiting disposal. Cluttering this critical utility space creates housekeeping risks and could hinder pump access in an emergency.</p>
+        </div>
+      </div>
+
+      <div class="risk-card poor">
+        <div class="risk-badge">Poor</div>
+        <div class="risk-card-body">
+          <h3>6.8 — Maintenance Store (Phase 1)</h3>
+          <p>Cluttered with tools, equipment, containers, and miscellaneous items without clear order. Fire extinguishers observed stored in the corridor outside. Disorganized combustibles would significantly worsen a fire scenario.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FIRE PROTECTION ══════════════════ -->
+<section id="fire">
+  <div class="container">
+    <div class="section-eyebrow">03 — Fire Protection Systems</div>
+    <h2 class="section-title">Fire Safety Infrastructure</h2>
+    <p>The facility operates a structured fire safety programme across three main systems. Hydrants and extinguishers are operational and certified; documentation practices are uneven across the three systems. The age of the alarm system and absence of adequate inspection records are areas of concern.</p>
+
+    <div class="fire-grid">
+      <div class="fire-card">
+        <div class="fire-icon">🚒</div>
+        <h3>Fire Hydrants</h3>
+        <p>Consistently tested and maintained. On-site test on 14 May 2026 confirmed all hydrants fully operational with strong, reliable water pressure. Records from 2025 and 2026 are consistent.</p>
+        <span class="fire-status status-ok">Operational</span>
+      </div>
+
+      <div class="fire-card">
+        <div class="fire-icon">🧯</div>
+        <h3>Fire Extinguishers</h3>
+        <p>ABC 9 kg dry powder units deployed across all blocks (A–F, G, H, J, K, L, M, N, P, Q), guard house, and pump house. All registered with BOMBA. Certifications valid through September 2026. Some 2021-manufactured units are ageing but within valid period.</p>
+        <span class="fire-status status-ok">Certified</span>
+      </div>
+
+      <div class="fire-card">
+        <div class="fire-icon">🔔</div>
+        <h3>Alarm Bells</h3>
+        <p>Two-part system: hand-operated bells (Blocks A–G, installed 1998) and Phase 2 electronic alarm (24V panel, call points, sirens). Phase 2 system could not be fully tested during survey. Age and absence of inspection records are concerns.</p>
+        <span class="fire-status status-warn">Needs Verification</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ SECURITY ══════════════════ -->
+<section id="security">
+  <div class="container">
+    <div class="section-eyebrow">04 — Security</div>
+    <h2 class="section-title">Security &amp; Surveillance</h2>
+    <p>Two guards are on duty — one at the main entrance and one at the ground floor of Phase 2. A watchman clocking system monitors patrol activity with three clocking points in each phase.</p>
+    <p>The perimeter is secured with chain-link fencing along the back, right, and left wings. Access is controlled through two metal grill entrances, one designated exclusively for emergency use.</p>
+  </div>
+</section>
+
+<!-- ══════════════════ RECOMMENDATIONS ══════════════════ -->
+<section id="recommendations">
+  <div class="container rec-section">
+    <div class="section-eyebrow">05 — Recommendations</div>
+    <h2 class="section-title">Previous &amp; New Recommendations</h2>
+    <p>The following table consolidates all outstanding and newly raised recommendations from this survey cycle.</p>
+
+    <div class="reply-table-wrap">
+      <table class="rec-table">
+        <thead>
+          <tr>
+            <th>Ref</th>
+            <th>Status</th>
+            <th>Subject</th>
+            <th>Summary</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="prev-rec">
+            <td class="rec-ref">25.05.01</td>
+            <td><span class="rec-status-badge badge-kiv">KIV</span></td>
+            <td>Tall Palm Trees</td>
+            <td>Engage qualified arborist for structural assessment. Treat dead/loose frond removal as an ongoing maintenance task, not a one-off exercise.</td>
+          </tr>
+          <tr class="prev-rec">
+            <td class="rec-ref">25.05.02</td>
+            <td><span class="rec-status-badge badge-kiv">KIV</span></td>
+            <td>Tall Tree / Overgrown Branches</td>
+            <td>Cut back branches encroaching on lights, facades, and roof areas. Maintain clearance from electrical fixtures and cabling to avoid fire risk or power disruption.</td>
+          </tr>
+          <tr class="prev-rec">
+            <td class="rec-ref">25.05.03</td>
+            <td><span class="rec-status-badge badge-kiv">KIV</span></td>
+            <td>Compound Lighting</td>
+            <td>Systematic check to replace faulty bulbs/fittings. Clean light covers, remove pest nests safely, and maintain clearance zones around each fitting.</td>
+          </tr>
+          <tr class="prev-rec">
+            <td class="rec-ref">25.05.04</td>
+            <td><span class="rec-status-badge badge-closed">Closed</span></td>
+            <td>Rusted Cable Trench</td>
+            <td>Management confirmed progressive replacement of rusted conduit. Considered closed subject to completion. Galvanised/corrosion-resistant materials specified for new sections.</td>
+          </tr>
+          <tr>
+            <td class="rec-ref">26.05.01</td>
+            <td><span class="rec-status-badge badge-new">New</span></td>
+            <td>Expired Fire Extinguishers — Pump Room</td>
+            <td>Dispose of expired extinguishers through a licensed contractor. Keep pump room clear of unrelated items. Establish a replacement schedule for units approaching certification expiry.</td>
+          </tr>
+          <tr>
+            <td class="rec-ref">26.05.02</td>
+            <td><span class="rec-status-badge badge-new">New</span></td>
+            <td>Phase 1 Maintenance Store Housekeeping</td>
+            <td>Reorganise store with labelled, logical arrangement. Segregate combustible materials. Introduce and maintain a regular housekeeping inspection schedule for the store.</td>
+          </tr>
+          <tr>
+            <td class="rec-ref">26.05.03</td>
+            <td><span class="rec-status-badge badge-new">New</span></td>
+            <td>Renovation Fire Risk — Blocks A &amp; B</td>
+            <td>Brief contractors on fire safety requirements. Remove combustible waste daily. Maintain portable extinguishers in active work areas. Implement a hot work permit-to-work system.</td>
+          </tr>
+          <tr>
+            <td class="rec-ref">26.05.04</td>
+            <td><span class="rec-status-badge badge-new">New</span></td>
+            <td>Alarm Bell System — Verification &amp; Servicing</td>
+            <td>Schedule formal servicing and functional testing of both alarm systems through a qualified contractor. Test each hand-bell individually. Conduct comprehensive test of Phase 2 electronic system with advance notice to residents.</td>
+          </tr>
+          <tr>
+            <td class="rec-ref">26.05.05</td>
+            <td><span class="rec-status-badge badge-new">New</span></td>
+            <td>Phase 1 Grounds Maintenance</td>
+            <td>Establish a structured grounds maintenance schedule covering grass cutting, debris clearance, and vegetation monitoring. Attend to overgrown areas promptly and maintain consistent routine frequency.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ STAKEHOLDER REPLY ══════════════════ -->
+<section id="reply" class="reply-section">
+  <div class="container">
+    <div class="section-eyebrow">06 — Stakeholder Response</div>
+    <h2 class="section-title">Compliance Reply Form</h2>
+    <p>Stakeholders are requested to indicate their response to each recommendation below, provide a target completion date where applicable, and sign off at the bottom of this section.</p>
+
+    <div class="reply-intro">
+      📋 <strong>Instructions:</strong> For each recommendation, select your compliance status and provide a brief action plan or remarks. Once completed, sign and date in the designated fields below, then dispatch via WhatsApp to the KTS Risk Management team.
+    </div>
+
+    <div class="reply-table-wrap">
+      <table class="reply-table" id="replyTable">
+        <thead>
+          <tr>
+            <th>Ref</th>
+            <th>Recommendation</th>
+            <th style="min-width:150px">Status</th>
+            <th style="min-width:220px">Action Plan / Remarks</th>
+            <th style="min-width:130px">Target Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>25.05.01</td>
+            <td>Tall Palm Trees — Arborist Assessment</td>
+            <td>
+              <select class="reply-input" id="s_250501">
+                <option value="">— Select —</option>
+                <option>Accepted — In Progress</option>
+                <option>Accepted — Planned</option>
+                <option>Completed</option>
+                <option>Under Review</option>
+                <option>Noted — No Action Required</option>
+              </select>
+            </td>
+            <td><textarea class="reply-input" id="r_250501" placeholder="Describe planned action..."></textarea></td>
+            <td><input type="date" class="reply-input" id="d_250501" style="min-height:unset;height:36px;"></td>
+          </tr>
+          <tr>
+            <td>25.05.02</td>
+            <td>Overgrown Tree Branches — Cut Back</td>
+            <td>
+              <select class="reply-input" id="s_250502">
+                <option value="">— Select —</option>
+                <option>Accepted — In Progress</option>
+                <option>Accepted — Planned</option>
+                <option>Completed</option>
+                <option>Under Review</option>
+                <option>Noted — No Action Required</option>
+              </select>
+            </td>
+            <td><textarea class="reply-input" id="r_250502" placeholder="Describe planned action..."></textarea></td>
+            <td><input type="date" class="reply-input" id="d_250502" style="min-height:unset;height:36px;"></td>
+          </tr>
+          <tr>
+            <td>25.05.03</td>
+            <td>Compound Lighting — Systematic Check</td>
+            <td>
+              <select class="reply-input" id="s_250503">
+                <option value="">— Select —</option>
+                <option>Accepted — In Progress</option>
+                <option>Accepted — Planned</option>
+                <option>Completed</option>
+                <option>Under Review</option>
+                <option>Noted — No Action Required</option>
+              </select>
+            </td>
+            <td><textarea class="reply-input" id="r_250503" placeholder="Describe planned action..."></textarea></td>
+            <td><input type="date" class="reply-input" id="d_250503" style="min-height:unset;height:36px;"></td>
+          </tr>
+          <tr>
+            <td>26.05.01</td>
+            <td>Disposal of Expired Fire Extinguishers — Pump Room</td>
+            <td>
+              <select class="reply-input" id="s_260501">
+                <option value="">— Select —</option>
+                <option>Accepted — In Progress</option>
+                <option>Accepted — Planned</option>
+                <option>Completed</option>
+                <option>Under Review</option>
+                <option>Noted — No Action Required</option>
+              </select>
+            </td>
+            <td><textarea class="reply-input" id="r_260501" placeholder="Describe planned action..."></textarea></td>
+            <td><input type="date" class="reply-input" id="d_260501" style="min-height:unset;height:36px;"></td>
+          </tr>
+          <tr>
+            <td>26.05.02</td>
+            <td>Phase 1 Maintenance Store — Housekeeping</td>
+            <td>
+              <select class="reply-input" id="s_260502">
+                <option value="">— Select —</option>
+                <option>Accepted — In Progress</option>
+                <option>Accepted — Planned</option>
+                <option>Completed</option>
+                <option>Under Review</option>
+                <option>Noted — No Action Required</option>
+              </select>
+            </td>
+            <td><textarea class="reply-input" id="r_260502" placeholder="Describe planned action..."></textarea></td>
+            <td><input type="date" class="reply-input" id="d_260502" style="min-height:unset;height:36px;"></td>
+          </tr>
+          <tr>
+            <td>26.05.03</td>
+            <td>Renovation Fire Risk — Blocks A &amp; B</td>
+            <td>
+              <select class="reply-input" id="s_260503">
+                <option value="">— Select —</option>
+                <option>Accepted — In Progress</option>
+                <option>Accepted — Planned</option>
+                <option>Completed</option>
+                <option>Under Review</option>
+                <option>Noted — No Action Required</option>
+              </select>
+            </td>
+            <td><textarea class="reply-input" id="r_260503" placeholder="Describe planned action..."></textarea></td>
+            <td><input type="date" class="reply-input" id="d_260503" style="min-height:unset;height:36px;"></td>
+          </tr>
+          <tr>
+            <td>26.05.04</td>
+            <td>Alarm Bell System — Verification &amp; Servicing</td>
+            <td>
+              <select class="reply-input" id="s_260504">
+                <option value="">— Select —</option>
+                <option>Accepted — In Progress</option>
+                <option>Accepted — Planned</option>
+                <option>Completed</option>
+                <option>Under Review</option>
+                <option>Noted — No Action Required</option>
+              </select>
+            </td>
+            <td><textarea class="reply-input" id="r_260504" placeholder="Describe planned action..."></textarea></td>
+            <td><input type="date" class="reply-input" id="d_260504" style="min-height:unset;height:36px;"></td>
+          </tr>
+          <tr>
+            <td>26.05.05</td>
+            <td>Phase 1 Grounds — Maintenance Schedule</td>
+            <td>
+              <select class="reply-input" id="s_260505">
+                <option value="">— Select —</option>
+                <option>Accepted — In Progress</option>
+                <option>Accepted — Planned</option>
+                <option>Completed</option>
+                <option>Under Review</option>
+                <option>Noted — No Action Required</option>
+              </select>
+            </td>
+            <td><textarea class="reply-input" id="r_260505" placeholder="Describe planned action..."></textarea></td>
+            <td><input type="date" class="reply-input" id="d_260505" style="min-height:unset;height:36px;"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Sign-off Section -->
+    <div style="border-top: 1px solid rgba(255,255,255,.15); padding-top: 36px; margin-top: 8px;">
+      <p style="font-size:13px; color:rgba(255,255,255,.55); margin-bottom: 24px; letter-spacing:.02em;">
+        By signing below, the authorised representative acknowledges receipt of this report and confirms the accuracy of the responses provided above.
+      </p>
+      <div class="sign-grid">
+        <div class="sign-field">
+          <label>Full Name</label>
+          <input type="text" id="sig_name" placeholder="Full name of signatory">
+        </div>
+        <div class="sign-field">
+          <label>Designation / Position</label>
+          <input type="text" id="sig_designation" placeholder="e.g. Property Manager">
+        </div>
+        <div class="sign-field">
+          <label>Organisation</label>
+          <input type="text" id="sig_org" placeholder="e.g. Crown Towers / KTS Village">
+        </div>
+        <div class="sign-field">
+          <label>Date of Reply</label>
+          <input type="date" id="sig_date">
+        </div>
+      </div>
+      <div class="sign-grid" style="margin-top:8px;">
+        <div>
+          <label style="display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace;margin-bottom:8px;">Signature</label>
+          <div class="sign-box">Sign above / attach digital signature</div>
+        </div>
+        <div>
+          <label style="display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);font-family:'JetBrains Mono',monospace;margin-bottom:8px;">Official Stamp (if applicable)</label>
+          <div class="sign-box">Stamp here</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="btn-row">
+      <button class="btn btn-wa" onclick="sendWhatsApp()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Send via WhatsApp
+      </button>
+      <button class="btn btn-print" onclick="window.print()">
+        🖨️ Print / Save PDF
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer class="footer">
+  <div>KTS RISK MANAGEMENT SDN BHD (Company No. 290610-D) &nbsp;·&nbsp; Kuching, Sarawak &nbsp;·&nbsp; Report KRM/SR/2605-044 &nbsp;·&nbsp; Prepared by Jeffry Anthony &nbsp;·&nbsp; Checked by Wong Kee Huong</div>
+</footer>
+
+<script>
+  function collectReplies() {
+    const recs = [
+      { ref: '25.05.01', title: 'Tall Palm Trees' },
+      { ref: '25.05.02', title: 'Overgrown Branches' },
+      { ref: '25.05.03', title: 'Compound Lighting' },
+      { ref: '26.05.01', title: 'Expired Extinguishers — Pump Room' },
+      { ref: '26.05.02', title: 'Maintenance Store Housekeeping' },
+      { ref: '26.05.03', title: 'Renovation Fire Risk (Blks A&B)' },
+      { ref: '26.05.04', title: 'Alarm Bell Verification' },
+      { ref: '26.05.05', title: 'Phase 1 Grounds Maintenance' },
+    ];
+
+    const keys = ['250501','250502','250503','260501','260502','260503','260504','260505'];
+
+    let lines = [];
+    lines.push('*KTS VILLAGE — Safety Survey Reply*');
+    lines.push('*Report Ref: KRM/SR/2605-044*');
+    lines.push('*Survey Date: 14 May 2026*');
+    lines.push('─────────────────────────');
+
+    recs.forEach((r, i) => {
+      const key = keys[i];
+      const status  = document.getElementById('s_' + key)?.value || '—';
+      const remarks = document.getElementById('r_' + key)?.value || '—';
+      const date    = document.getElementById('d_' + key)?.value || '—';
+      lines.push(`\n*${r.ref} — ${r.title}*`);
+      lines.push(`Status: ${status}`);
+      lines.push(`Remarks: ${remarks}`);
+      lines.push(`Target Date: ${date}`);
+    });
+
+    lines.push('\n─────────────────────────');
+    lines.push('*Signed off by:*');
+    lines.push(`Name: ${document.getElementById('sig_name')?.value || '—'}`);
+    lines.push(`Designation: ${document.getElementById('sig_designation')?.value || '—'}`);
+    lines.push(`Organisation: ${document.getElementById('sig_org')?.value || '—'}`);
+    lines.push(`Date of Reply: ${document.getElementById('sig_date')?.value || '—'}`);
+
+    return lines.join('\n');
+  }
+
+  function sendWhatsApp() {
+    const msg = collectReplies();
+    const phone = '60128887738';
+    const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(msg);
+    window.open(url, '_blank');
+  }
+</script>
+</body>
+</html>
